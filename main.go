@@ -6,6 +6,10 @@ import (
 	"log"
 )
 
+type state struct {
+	config *config.Config
+}
+
 func main() {
 	// Read config file
 	c, err := config.Read()
