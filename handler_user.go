@@ -12,9 +12,9 @@ func handlerLogin(s *state, cmd command) error {
 	}
 
 	// use state's access to config struct, to set user's name
-	s.config.CurrentUserName = cmd.args[0]
-	if s.config.CurrentUserName == "" {
-		return errors.New("no user provided")
+	err := s.config.SetUser(cmd.args[0])
+	if err != nil {
+		return errors.New("failed to set user")
 	}
 
 	// print a success message

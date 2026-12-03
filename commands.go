@@ -13,13 +13,17 @@ type commands struct {
 
 func (c *commands) run(s *state, cmd command) error {
 	// look up name in map
-    f, ok := c.cmdNames[cmd.name]
+	f, ok := c.cmdNames[cmd.name]
 	if !ok {
 		return fmt.Errorf("unknown command: %s", cmd.name)
 	}
 
 	// if found call the function
-	return f(s, cmd)
+	err := f(s, cmd)
+	if err != nil {
+		return err
+	}
+	return nil
 }
 
 func (c *commands) register(name string, f func(*state, command) error) {

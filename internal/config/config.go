@@ -38,13 +38,15 @@ func Read() (Config, error) {
 	return config, nil
 }
 
-/*
-Set a user and write to the file (via write() func
-*/
-func (c Config) SetUser(name string) {
+func (c *Config) SetUser(name string) error {
 	c.CurrentUserName = name
 
-	write("current_user_name", c.CurrentUserName)
+	err := write("current_user_name", c.CurrentUserName)
+	if err != nil {
+		return err
+	}
+
+	return nil
 }
 
 /*
